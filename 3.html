@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Primera Bigott, RN - Public Health Nurse</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        serif: ['Cormorant Garamond','Georgia','serif'],
+        sans:  ['DM Sans','sans-serif'],
+      },
+      colors: {
+        sage: {
+          950: '#0d1f18',
+          900: '#162e22',
+          700: '#1f5c3e',
+          500: '#2e8a5c',
+          400: '#4daa7a',
+          300: '#84c9a7',
+          200: '#b8dfc9',
+          100: '#dff0e8',
+          50:  '#f2faf6',
+        },
+        stone: {
+          950: '#18181a',
+          800: '#2e2e30',
+          600: '#5c5c60',
+          400: '#9c9ca0',
+          200: '#d6d6d8',
+          100: '#efefef',
+          50:  '#f9f9f9',
+        },
+      },
+    },
+  },
+};
+</script>
+<style>
+/* ── Base ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+
+/* ── Motion tokens ── */
+:root{
+  --ease-out-quart: cubic-bezier(0.25,1,0.5,1);
+  --ease-out-expo:  cubic-bezier(0.16,1,0.3,1);
+}
+
+/* ── Reveal system ── */
+.reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .72s var(--ease-out-expo), transform .72s var(--ease-out-expo);
+  will-change:opacity,transform;
+}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+.reveal-left{
+  opacity:0;transform:translateX(-28px);
+  transition:opacity .72s var(--ease-out-expo),transform .72s var(--ease-out-expo);
+}
+.reveal-left.in{opacity:1;transform:translateX(0)}
+
+.reveal-right{
+  opacity:0;transform:translateX(28px);
+  transition:opacity .72s var(--ease-out-expo),transform .72s var(--ease-out-expo);
+}
+.reveal-right.in{opacity:1;transform:translateX(0)}
+
+/* Stagger delays */
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.d4{transition-delay:.32s}.d5{transition-delay:.40s}.d6{transition-delay:.48s}
+.d7{transition-delay:.56s}.d8{transition-delay:.64s}
+
+/* ── Nav ── */
+.nav-glass{
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  background:rgba(249,249,249,0.82);
+  border-bottom:1px solid rgba(46,138,92,0.1);
+  transition:background .3s,box-shadow .3s;
+}
+.nav-glass.scrolled{box-shadow:0 1px 16px rgba(0,0,0,0.06)}
+
+.nav-item{
+  position:relative;
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:#5c5c60;font-weight:500;text-decoration:none;
+  transition:color .2s;
+  padding-bottom:2px;
+}
+.nav-item::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:1px;background:#2e8a5c;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .25s var(--ease-out-quart);
+}
+.nav-item:hover{color:#1f5c3e}
+.nav-item:hover::after{transform:scaleX(1)}
+
+/* ── Hero word reveal ── */
+.hero-word{
+  display:inline-block;clip-path:inset(0 100% 0 0);
+  transition:clip-path .9s var(--ease-out-expo);
+}
+.hero-word.in{clip-path:inset(0 0% 0 0)}
+
+/* ── Nav entrance ── */
+.nav-entrance{
+  opacity:0;transform:translateY(-10px);
+  animation:navIn .6s var(--ease-out-expo) .1s forwards;
+}
+@keyframes navIn{to{opacity:1;transform:translateY(0)}}
+
+/* ── Divider line ── */
+.line-grow{
+  width:0;height:1px;background:#84c9a7;
+  transition:width .9s var(--ease-out-expo);
+}
+.line-grow.in{width:100%}
+
+/* ── Timeline ── */
+.tl-track{
+  position:absolute;left:0;top:12px;bottom:0;
+  width:1px;background:linear-gradient(to bottom,#b8dfc9,transparent);
+}
+.tl-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:#f9f9f9;border:1.5px solid #2e8a5c;
+  position:absolute;left:-1.85rem;top:10px;
+  transition:background .3s,border-color .3s;
+}
+.timeline-item:hover .tl-dot{background:#2e8a5c}
+
+/* ── Skill tag ── */
+.skill-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  border:1px solid #d6d6d8;border-radius:2px;
+  padding:.5rem 1rem;font-size:.82rem;color:#5c5c60;
+  transition:border-color .25s,color .25s,background .25s;
+  cursor:default;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s var(--ease-out-quart),transform .4s var(--ease-out-quart),
+             border-color .25s,color .25s,background .25s;
+}
+.skill-tag.in{opacity:1;transform:translateY(0)}
+.skill-tag:hover{border-color:#4daa7a;color:#1f5c3e;background:#f2faf6}
+.skill-dot{width:5px;height:5px;border-radius:50%;background:#4daa7a}
+
+/* ── Counter ── */
+.counter-num{font-variant-numeric:tabular-nums}
+
+/* ── Contact link ── */
+.contact-link{
+  display:inline-flex;align-items:center;gap:.75rem;
+  font-size:.88rem;color:#5c5c60;text-decoration:none;
+  padding:.75rem 0;border-bottom:1px solid #efefef;
+  transition:color .2s,border-color .2s;
+}
+.contact-link:hover{color:#1f5c3e;border-color:#84c9a7}
+.contact-arrow{
+  margin-left:auto;opacity:0;transform:translateX(-6px);
+  transition:opacity .2s,transform .2s;color:#4daa7a;
+  font-size:.8rem;
+}
+.contact-link:hover .contact-arrow{opacity:1;transform:translateX(0)}
+
+/* ── Hero float ── */
+.hero-float{animation:float 7s ease-in-out infinite}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* ── Section line accent ── */
+.accent-rule{
+  display:block;width:32px;height:1px;
+  background:#2e8a5c;margin-bottom:1.25rem;
+}
+
+/* ── Cert card ── */
+.cert-card{
+  position:relative;overflow:hidden;
+  border:1px solid #efefef;
+  padding:1.5rem;
+  background:#fff;
+  transition:border-color .25s,box-shadow .25s,transform .35s var(--ease-out-expo);
+  cursor:default;
+}
+.cert-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,#f2faf6 0%,transparent 60%);
+  opacity:0;transition:opacity .3s;
+}
+.cert-card:hover{
+  border-color:#84c9a7;
+  box-shadow:0 4px 24px rgba(46,138,92,.08);
+  transform:translateY(-2px);
+}
+.cert-card:hover::before{opacity:1}
+
+.cert-card .cert-badge{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#f2faf6;margin-bottom:1rem;
+  transition:background .3s;
+}
+.cert-card:hover .cert-badge{background:#dff0e8}
+
+/* ── Edu section ── */
+.edu-year-track{
+  position:relative;height:2px;background:#efefef;
+  border-radius:1px;overflow:hidden;margin-top:.75rem;
+}
+.edu-year-fill{
+  position:absolute;left:0;top:0;height:100%;
+  background:linear-gradient(90deg,#2e8a5c,#84c9a7);
+  width:0;
+  transition:width 1.2s var(--ease-out-expo);
+  border-radius:1px;
+}
+.edu-year-fill.in{width:100%}
+
+/* ── SVG arc progress ── */
+.arc-ring{
+  transform:rotate(-90deg);transform-origin:center;
+}
+.arc-path{
+  stroke-dashoffset:var(--dash-total);
+  transition:stroke-dashoffset 1.4s var(--ease-out-expo);
+}
+.arc-path.in{stroke-dashoffset:var(--dash-offset)}
+
+/* ── Edu scene ── */
+.mortar-board{
+  animation:tiltBoard 6s ease-in-out infinite;
+  transform-origin:50% 50%;
+}
+@keyframes tiltBoard{
+  0%,100%{transform:rotate(-4deg) translateY(0)}
+  50%{transform:rotate(4deg) translateY(-6px)}
+}
+
+/* ── Qual group ── */
+.qual-group{
+  opacity:0;transform:translateY(16px);
+  transition:opacity .6s var(--ease-out-expo),transform .6s var(--ease-out-expo);
+}
+.qual-group.in{opacity:1;transform:translateY(0)}
+
+.qual-bar-fill{
+  height:100%;background:linear-gradient(90deg,#2e8a5c,#84c9a7);
+  width:0;border-radius:1px;
+  transition:width 1s var(--ease-out-expo);
+}
+.qual-bar-fill.in{width:var(--bar-w)}
+
+/* ── Reduced motion ── */
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;clip-path:none!important}
+  .reveal,.reveal-left,.reveal-right{opacity:1;transform:none}
+  .hero-word{clip-path:inset(0 0% 0 0)}
+  .skill-tag{opacity:1;transform:none}
+  .qual-group{opacity:1;transform:none}
+  .cert-card{transform:none}
+  .edu-year-fill,.qual-bar-fill{width:100%}
+  .arc-path{stroke-dashoffset:var(--dash-offset)}
+}
+</style>
+</head>
+<body class="font-sans bg-stone-50 text-stone-950 overflow-x-hidden">
+
+<!-- ════ NAV ════ -->
+<header id="site-nav" class="nav-glass nav-entrance fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-8 md:px-12 py-5 flex items-center justify-between">
+    <span class="font-serif text-base font-light tracking-wide text-sage-700">Primera Bigott</span>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#about"      class="nav-item">About</a>
+      <a href="#experience" class="nav-item">Experience</a>
+      <a href="#skills"     class="nav-item">Skills</a>
+      <a href="#education"  class="nav-item">Education</a>
+      <a href="#contact"    class="nav-item">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ════ HERO ════ -->
+<section class="min-h-screen flex flex-col justify-end relative overflow-hidden bg-stone-50 pt-28 pb-0">
+
+  <!-- Faint grid texture -->
+  <div class="absolute inset-0 pointer-events-none"
+       style="background-image:linear-gradient(rgba(46,138,92,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(46,138,92,0.04) 1px,transparent 1px);background-size:64px 64px"></div>
+
+  <!-- Large pale numeral -->
+  <div class="absolute right-0 top-16 md:top-8 select-none pointer-events-none font-serif font-light text-[22vw] leading-none text-stone-100" aria-hidden="true">RN</div>
+
+  <div class="max-w-6xl mx-auto px-8 md:px-12 w-full pb-0">
+    <div class="grid md:grid-cols-[1fr_auto] gap-16 items-end">
+
+      <!-- Left: text -->
+      <div class="pb-20 md:pb-24">
+        <p class="text-xs tracking-[.14em] uppercase text-sage-500 font-medium mb-8 reveal d1"
+           style="letter-spacing:.14em">Registered Nurse &nbsp;·&nbsp; Public Health Specialist</p>
+
+        <h1 class="font-serif font-light leading-[.93] mb-8"
+            style="font-size:clamp(3.4rem,8vw,6.5rem);text-wrap:balance">
+          <span class="hero-word d1">Compassionate</span><br>
+          <span class="hero-word d2"><em class="italic text-sage-500">care</em></span>
+          <span class="hero-word d3">&nbsp;for</span><br>
+          <span class="hero-word d4">every</span>
+          <span class="hero-word d5">&nbsp;community</span>
+        </h1>
+
+        <p class="text-sm text-stone-600 font-light leading-[1.85] max-w-md mb-10 reveal d4"
+           style="max-width:42ch">
+          Seven years bridging clinical excellence and community impact, from hospital floors to underserved neighborhoods across New York City.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 reveal d5">
+          <a href="#contact"
+             class="inline-flex items-center gap-2.5 bg-sage-700 hover:bg-sage-500 text-white text-xs tracking-[.1em] uppercase font-medium px-7 py-3.5 transition-colors duration-200">
+            Get in touch
+            <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M7 3l3 3-3 3"/></svg>
+          </a>
+          <a href="#experience"
+             class="text-xs tracking-[.1em] uppercase text-stone-500 hover:text-sage-700 transition-colors font-medium">
+            View experience
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: stat column -->
+      <div class="hidden md:flex flex-col gap-0 self-stretch justify-end pb-24 reveal-right d2 min-w-[160px]">
+        <div class="border-t border-stone-200 py-6">
+          <div class="font-serif font-light text-4xl text-sage-700 counter-num" data-target="7">0</div>
+          <div class="text-xs text-stone-400 tracking-[.1em] uppercase mt-1">Years</div>
+        </div>
+        <div class="border-t border-stone-200 py-6">
+          <div class="font-serif font-light text-4xl text-sage-700 counter-num" data-target="4">0</div>
+          <div class="text-xs text-stone-400 tracking-[.1em] uppercase mt-1">Certifications</div>
+        </div>
+        <div class="border-t border-b border-stone-200 py-6">
+          <div class="font-serif font-light text-4xl text-sage-700 counter-num" data-target="2">0</div>
+          <div class="text-xs text-stone-400 tracking-[.1em] uppercase mt-1">Institutions</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom line -->
+    <div class="line-grow" id="hero-line"></div>
+  </div>
+</section>
+
+<!-- ════ ABOUT ════ -->
+<section id="about" class="max-w-6xl mx-auto px-8 md:px-12 py-24 md:py-32 grid md:grid-cols-[1fr_1.1fr] gap-16 md:gap-24 items-start">
+  <div>
+    <span class="accent-rule reveal"></span>
+    <p class="text-xs tracking-[.14em] uppercase text-stone-400 font-medium mb-4 reveal d1">About</p>
+    <h2 class="font-serif font-light text-4xl md:text-5xl leading-tight mb-0 reveal d2" style="text-wrap:balance">
+      Care that begins<br>in the <em class="italic text-sage-500">field</em>
+    </h2>
+  </div>
+
+  <div class="reveal d2">
+    <p class="text-[.95rem] text-stone-600 font-light leading-[1.9] mb-5" style="max-width:58ch">
+      I am a Registered Nurse with seven years of experience in medical-surgical and community health settings. My practice is rooted in patient-centered care - understanding that true health outcomes are shaped far beyond hospital walls.
+    </p>
+    <p class="text-[.95rem] text-stone-600 font-light leading-[1.9] mb-5" style="max-width:58ch">
+      At the NYC Department of Health and Mental Hygiene, I deliver frontline public health services to underserved populations, from chronic disease management to maternal health education and community outreach.
+    </p>
+    <p class="text-[.95rem] text-stone-600 font-light leading-[1.9]" style="max-width:58ch">
+      I bring fluency in <span class="text-stone-800 font-normal">Epic and Cerner EHR systems</span>, deep cultural competency, and a collaborative spirit bridging clinical care, social services, and public health infrastructure.
+    </p>
+
+    <!-- Cert list -->
+    <ul class="mt-10 space-y-0 divide-y divide-stone-100">
+      <li class="py-3.5 text-sm text-stone-500 font-light flex items-center gap-3 reveal d1">
+        <span class="w-1 h-1 rounded-full bg-sage-400 flex-shrink-0"></span>
+        RN - New York State Board of Nursing
+      </li>
+      <li class="py-3.5 text-sm text-stone-500 font-light flex items-center gap-3 reveal d2">
+        <span class="w-1 h-1 rounded-full bg-sage-400 flex-shrink-0"></span>
+        CPH - National Board of Public Health Examiners
+      </li>
+      <li class="py-3.5 text-sm text-stone-500 font-light flex items-center gap-3 reveal d3">
+        <span class="w-1 h-1 rounded-full bg-sage-400 flex-shrink-0"></span>
+        ACLS - American Heart Association
+      </li>
+      <li class="py-3.5 text-sm text-stone-500 font-light flex items-center gap-3 reveal d4">
+        <span class="w-1 h-1 rounded-full bg-sage-400 flex-shrink-0"></span>
+        BLS - American Heart Association
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Separator -->
+<div class="max-w-6xl mx-auto px-8 md:px-12"><div class="h-px bg-stone-100"></div></div>
+
+<!-- ════ EXPERIENCE ════ -->
+<section id="experience" class="max-w-6xl mx-auto px-8 md:px-12 py-24 md:py-32">
+  <div class="grid md:grid-cols-[200px_1fr] gap-12 md:gap-20">
+
+    <div class="reveal-left">
+      <span class="accent-rule"></span>
+      <p class="text-xs tracking-[.14em] uppercase text-stone-400 font-medium mb-4">Experience</p>
+      <h2 class="font-serif font-light text-2xl text-stone-800 leading-snug" style="text-wrap:balance">
+        A career<br>built on<br><em class="italic text-sage-500">impact</em>
+      </h2>
+    </div>
+
+    <div class="relative pl-8">
+      <div class="tl-track"></div>
+
+      <!-- Role 1 -->
+      <div class="timeline-item relative mb-16 reveal d1">
+        <div class="tl-dot"></div>
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-1">
+          <p class="text-xs tracking-[.12em] uppercase text-sage-500 font-medium">NYC Dept. of Health &amp; Mental Hygiene</p>
+          <span class="text-xs text-stone-400 font-light tabular-nums">2021 - Present</span>
+        </div>
+        <h3 class="font-serif font-light text-2xl md:text-3xl text-stone-800 mb-5">Community Health Nurse</h3>
+        <ul class="space-y-3">
+          <li class="text-sm text-stone-500 font-light leading-relaxed pl-4 relative before:absolute before:left-0 before:top-2 before:w-1.5 before:h-px before:bg-sage-300">
+            Deliver community-based nursing services including health screenings, immunizations, and chronic disease management across NYC neighborhoods.
+          </li>
+          <li class="text-sm text-stone-500 font-light leading-relaxed pl-4 relative before:absolute before:left-0 before:top-2 before:w-1.5 before:h-px before:bg-sage-300">
+            Educate individuals and families on preventive care, nutrition, maternal health, and disease prevention strategies.
+          </li>
+          <li class="text-sm text-stone-500 font-light leading-relaxed pl-4 relative before:absolute before:left-0 before:top-2 before:w-1.5 before:h-px before:bg-sage-300">
+            Lead home visits and outreach programs designed to reach and engage underserved populations.
+          </li>
+          <li class="text-sm text-stone-500 font-light leading-relaxed pl-4 relative before:absolute before:left-0 before:top-2 before:w-1.5 before:h-px before:bg-sage-300">
+            Collaborate with social workers, public health officials, and community organizations to coordinate care and improve measurable outcomes.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Role 2 -->
+      <div class="timeline-item relative reveal d2">
+        <div class="tl-dot"></div>
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-1">
+          <p class="text-xs tracking-[.12em] uppercase text-sage-500 font-medium">Montefiore Medical Center - Bronx, NY</p>
+          <span class="text-xs text-stone-400 font-light tabular-nums">2019 - 2021</span>
+        </div>
+        <h3 class="font-serif font-light text-2xl md:text-3xl text-stone-800 mb-5">Registered Nurse, Med-Surg &amp; Outreach</h3>
+        <ul class="space-y-3">
+          <li class="text-sm text-stone-500 font-light leading-relaxed pl-4 relative before:absolute before:left-0 before:top-2 before:w-1.5 before:h-px before:bg-sage-300">
+            Provided comprehensive nursing care in a high-acuity medical-surgical unit, prioritizing patient safety and quality outcomes.
+          </li>
+          <li class="text-sm text-stone-500 font-light leading-relaxed pl-4 relative before:absolute before:left-0 before:top-2 before:w-1.5 before:h-px before:bg-sage-300">
+            Facilitated discharge planning and community referrals to ensure seamless continuity of care post-hospitalization.
+          </li>
+          <li class="text-sm text-stone-500 font-light leading-relaxed pl-4 relative before:absolute before:left-0 before:top-2 before:w-1.5 before:h-px before:bg-sage-300">
+            Conducted patient and family education on medication adherence, lifestyle modifications, and follow-up care protocols.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Separator -->
+<div class="max-w-6xl mx-auto px-8 md:px-12"><div class="h-px bg-stone-100"></div></div>
+
+<!-- ════ SKILLS & QUALIFICATIONS ════ -->
+<section id="skills" class="py-24 md:py-32 bg-white">
+  <div class="max-w-6xl mx-auto px-8 md:px-12">
+
+    <!-- Header -->
+    <div class="grid md:grid-cols-[200px_1fr] gap-12 md:gap-20 mb-16">
+      <div class="reveal-left">
+        <span class="accent-rule"></span>
+        <p class="text-xs tracking-[.14em] uppercase text-stone-400 font-medium mb-4">Qualifications</p>
+        <h2 class="font-serif font-light text-2xl text-stone-800 leading-snug" style="text-wrap:balance">
+          Built for<br>every<br><em class="italic text-sage-500">setting</em>
+        </h2>
+      </div>
+      <p class="reveal d1 text-sm text-stone-400 font-light leading-relaxed self-end" style="max-width:46ch">
+        A practice shaped by clinical rigor, public health thinking, and direct community engagement - skills earned in the field, not just the classroom.
+      </p>
+    </div>
+
+    <!-- Two-col layout: bars left, tags right -->
+    <div class="grid md:grid-cols-2 gap-12 md:gap-16 mb-16">
+
+      <!-- Core competency bars -->
+      <div class="space-y-7">
+        <p class="text-xs tracking-[.14em] uppercase text-stone-300 font-medium mb-6 reveal">Core Competencies</p>
+
+        <div class="qual-group d1">
+          <div class="flex justify-between items-baseline mb-2">
+            <span class="text-sm text-stone-600 font-light">Community &amp; Public Health Nursing</span>
+            <span class="text-xs text-sage-400 font-medium">Expert</span>
+          </div>
+          <div class="h-px bg-stone-100 relative overflow-hidden">
+            <div class="qual-bar-fill" style="--bar-w:95%"></div>
+          </div>
+        </div>
+
+        <div class="qual-group d2">
+          <div class="flex justify-between items-baseline mb-2">
+            <span class="text-sm text-stone-600 font-light">Chronic Disease Management</span>
+            <span class="text-xs text-sage-400 font-medium">Expert</span>
+          </div>
+          <div class="h-px bg-stone-100 relative overflow-hidden">
+            <div class="qual-bar-fill" style="--bar-w:92%"></div>
+          </div>
+        </div>
+
+        <div class="qual-group d3">
+          <div class="flex justify-between items-baseline mb-2">
+            <span class="text-sm text-stone-600 font-light">Patient &amp; Family Education</span>
+            <span class="text-xs text-sage-400 font-medium">Expert</span>
+          </div>
+          <div class="h-px bg-stone-100 relative overflow-hidden">
+            <div class="qual-bar-fill" style="--bar-w:96%"></div>
+          </div>
+        </div>
+
+        <div class="qual-group d4">
+          <div class="flex justify-between items-baseline mb-2">
+            <span class="text-sm text-stone-600 font-light">Care Coordination &amp; Case Management</span>
+            <span class="text-xs text-sage-400 font-medium">Advanced</span>
+          </div>
+          <div class="h-px bg-stone-100 relative overflow-hidden">
+            <div class="qual-bar-fill" style="--bar-w:88%"></div>
+          </div>
+        </div>
+
+        <div class="qual-group d5">
+          <div class="flex justify-between items-baseline mb-2">
+            <span class="text-sm text-stone-600 font-light">Cultural Competency</span>
+            <span class="text-xs text-sage-400 font-medium">Advanced</span>
+          </div>
+          <div class="h-px bg-stone-100 relative overflow-hidden">
+            <div class="qual-bar-fill" style="--bar-w:90%"></div>
+          </div>
+        </div>
+
+        <div class="qual-group d6">
+          <div class="flex justify-between items-baseline mb-2">
+            <span class="text-sm text-stone-600 font-light">Electronic Health Records (Epic / Cerner)</span>
+            <span class="text-xs text-sage-400 font-medium">Proficient</span>
+          </div>
+          <div class="h-px bg-stone-100 relative overflow-hidden">
+            <div class="qual-bar-fill" style="--bar-w:85%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grouped tag clusters -->
+      <div class="space-y-10">
+
+        <div class="qual-group d1">
+          <p class="text-xs tracking-[.14em] uppercase text-stone-300 font-medium mb-4">Clinical Skills</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag"><span class="skill-dot"></span>Health Screenings</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Immunizations</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Wound Care</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Discharge Planning</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Vital Signs Assessment</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Medication Administration</span>
+          </div>
+        </div>
+
+        <div class="qual-group d3">
+          <p class="text-xs tracking-[.14em] uppercase text-stone-300 font-medium mb-4">Public Health</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag"><span class="skill-dot"></span>Outreach Programs</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Home Visits</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Maternal &amp; Family Health</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Disease Prevention</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Nutrition Counseling</span>
+          </div>
+        </div>
+
+        <div class="qual-group d5">
+          <p class="text-xs tracking-[.14em] uppercase text-stone-300 font-medium mb-4">Technology &amp; Admin</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag"><span class="skill-dot"></span>Epic EHR</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Cerner EHR</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Documentation</span>
+            <span class="skill-tag"><span class="skill-dot"></span>Reporting</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Arc stats row -->
+    <div class="border-t border-stone-100 pt-12 grid grid-cols-2 md:grid-cols-4 gap-8">
+
+      <div class="flex flex-col items-center text-center reveal d1">
+        <div class="relative w-20 h-20 mb-4">
+          <svg class="arc-ring w-full h-full" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="34" stroke="#efefef" stroke-width="4"/>
+            <circle class="arc-path" cx="40" cy="40" r="34"
+              stroke="#2e8a5c" stroke-width="4" stroke-linecap="round"
+              style="--dash-total:213.6;--dash-offset:10.7"
+              stroke-dasharray="213.6"/>
+          </svg>
+          <span class="absolute inset-0 flex items-center justify-center font-serif text-lg text-stone-700">7+</span>
+        </div>
+        <p class="text-xs text-stone-400 tracking-wide">Years Practice</p>
+      </div>
+
+      <div class="flex flex-col items-center text-center reveal d2">
+        <div class="relative w-20 h-20 mb-4">
+          <svg class="arc-ring w-full h-full" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="34" stroke="#efefef" stroke-width="4"/>
+            <circle class="arc-path" cx="40" cy="40" r="34"
+              stroke="#4daa7a" stroke-width="4" stroke-linecap="round"
+              style="--dash-total:213.6;--dash-offset:0"
+              stroke-dasharray="213.6"/>
+          </svg>
+          <span class="absolute inset-0 flex items-center justify-center font-serif text-lg text-stone-700">4</span>
+        </div>
+        <p class="text-xs text-stone-400 tracking-wide">Certifications</p>
+      </div>
+
+      <div class="flex flex-col items-center text-center reveal d3">
+        <div class="relative w-20 h-20 mb-4">
+          <svg class="arc-ring w-full h-full" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="34" stroke="#efefef" stroke-width="4"/>
+            <circle class="arc-path" cx="40" cy="40" r="34"
+              stroke="#84c9a7" stroke-width="4" stroke-linecap="round"
+              style="--dash-total:213.6;--dash-offset:53.4"
+              stroke-dasharray="213.6"/>
+          </svg>
+          <span class="absolute inset-0 flex items-center justify-center font-serif text-lg text-stone-700">2</span>
+        </div>
+        <p class="text-xs text-stone-400 tracking-wide">Institutions</p>
+      </div>
+
+      <div class="flex flex-col items-center text-center reveal d4">
+        <div class="relative w-20 h-20 mb-4">
+          <svg class="arc-ring w-full h-full" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="34" stroke="#efefef" stroke-width="4"/>
+            <circle class="arc-path" cx="40" cy="40" r="34"
+              stroke="#2e8a5c" stroke-width="4" stroke-linecap="round"
+              style="--dash-total:213.6;--dash-offset:21.4"
+              stroke-dasharray="213.6"/>
+          </svg>
+          <span class="absolute inset-0 flex items-center justify-center font-serif text-lg text-stone-700">NYC</span>
+        </div>
+        <p class="text-xs text-stone-400 tracking-wide">Base of Operations</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Separator -->
+<div class="max-w-6xl mx-auto px-8 md:px-12"><div class="h-px bg-stone-100"></div></div>
+
+<!-- ════ EDUCATION ════ -->
+<section id="education" class="py-24 md:py-32 bg-stone-50">
+  <div class="max-w-6xl mx-auto px-8 md:px-12">
+
+    <!-- Section header -->
+    <div class="grid md:grid-cols-[200px_1fr] gap-12 md:gap-20 mb-16">
+      <div class="reveal-left">
+        <span class="accent-rule"></span>
+        <p class="text-xs tracking-[.14em] uppercase text-stone-400 font-medium mb-4">Education</p>
+        <h2 class="font-serif font-light text-2xl text-stone-800 leading-snug" style="text-wrap:balance">
+          Rooted in<br>rigorous<br><em class="italic text-sage-500">science</em>
+        </h2>
+      </div>
+      <p class="reveal d1 text-sm text-stone-400 font-light leading-relaxed self-end" style="max-width:46ch">
+        A nursing degree built on evidence-based clinical practice, public health foundations, and hands-on patient care - the academic backbone of seven years of real-world impact.
+      </p>
+    </div>
+
+    <!-- Main degree card -->
+    <div class="reveal d1 grid md:grid-cols-[1fr_auto] gap-0 border border-stone-100 bg-white mb-6 overflow-hidden">
+
+      <!-- Left: degree info -->
+      <div class="p-8 md:p-12 border-r border-stone-100">
+        <p class="text-xs tracking-[.14em] uppercase text-sage-500 font-medium mb-6">Degree</p>
+        <h3 class="font-serif font-light leading-tight text-stone-800 mb-1" style="font-size:clamp(1.8rem,3.5vw,2.8rem)">
+          Bachelor of Science<br>in Nursing
+        </h3>
+        <p class="font-serif italic text-sage-400 text-xl mb-8">(BSN)</p>
+
+        <div class="space-y-4 mb-8">
+          <div class="flex items-start gap-4">
+            <span class="text-xs tracking-[.1em] uppercase text-stone-300 font-medium w-20 pt-0.5 flex-shrink-0">Institution</span>
+            <span class="text-sm text-stone-600 font-light">State University of New York - Binghamton University</span>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="text-xs tracking-[.1em] uppercase text-stone-300 font-medium w-20 pt-0.5 flex-shrink-0">Location</span>
+            <span class="text-sm text-stone-600 font-light">Binghamton, New York</span>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="text-xs tracking-[.1em] uppercase text-stone-300 font-medium w-20 pt-0.5 flex-shrink-0">Graduated</span>
+            <span class="text-sm text-stone-600 font-light">2019</span>
+          </div>
+        </div>
+
+        <!-- Year progress bar -->
+        <div>
+          <div class="flex justify-between text-xs text-stone-300 font-light mb-1.5">
+            <span>Enrolled</span><span>2019 - Graduated</span>
+          </div>
+          <div class="edu-year-track">
+            <div class="edu-year-fill" id="edu-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: animated SVG illustration -->
+      <div class="flex items-center justify-center p-10 md:p-14 bg-sage-50 min-w-[180px]">
+        <div class="relative w-36 h-36 flex items-center justify-center">
+          <!-- Outer dashed orbit -->
+          <svg class="absolute inset-0 w-full h-full text-sage-200" viewBox="0 0 144 144" fill="none">
+            <circle cx="72" cy="72" r="68" stroke="currentColor" stroke-width=".75" stroke-dasharray="3 7"/>
+          </svg>
+          <!-- Animated arc ring -->
+          <svg class="absolute inset-[10%] arc-ring" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="44" stroke="#dff0e8" stroke-width="3"/>
+            <circle class="arc-path" cx="50" cy="50" r="44"
+              stroke="#2e8a5c" stroke-width="3" stroke-linecap="round"
+              style="--dash-total:276.5;--dash-offset:69.1"
+              stroke-dasharray="276.5"/>
+          </svg>
+          <!-- Mortar board icon -->
+          <div class="mortar-board relative z-10">
+            <svg class="w-12 h-12 text-sage-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+              <polygon points="12 2 22 8.5 12 15 2 8.5 12 2"/>
+              <path d="M6 11.5V17c0 0 2 3 6 3s6-3 6-3v-5.5"/>
+              <line x1="22" y1="8.5" x2="22" y2="13"/>
+            </svg>
+          </div>
+          <!-- Percentage label -->
+          <div class="absolute -bottom-1 -right-1 bg-white border border-stone-100 rounded-sm px-2 py-0.5">
+            <span class="text-xs text-sage-500 font-medium tabular-nums">BSN</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications grid -->
+    <p class="text-xs tracking-[.14em] uppercase text-stone-400 font-medium mb-4 reveal">Certifications &amp; Licences</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+      <div class="cert-card reveal d1">
+        <div class="cert-badge">
+          <svg class="w-5 h-5 text-sage-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <p class="text-xs tracking-[.1em] uppercase text-sage-500 font-medium mb-1">RN</p>
+        <p class="text-sm text-stone-700 font-normal leading-snug mb-1">Registered Nurse</p>
+        <p class="text-xs text-stone-400 font-light">New York State Board of Nursing</p>
+        <div class="mt-3 pt-3 border-t border-stone-50 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage-400 inline-block"></span>
+          <span class="text-xs text-stone-400">Active licence</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal d2">
+        <div class="cert-badge">
+          <svg class="w-5 h-5 text-sage-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <p class="text-xs tracking-[.1em] uppercase text-sage-500 font-medium mb-1">CPH</p>
+        <p class="text-sm text-stone-700 font-normal leading-snug mb-1">Certified Public Health</p>
+        <p class="text-xs text-stone-400 font-light">National Board of Public Health Examiners</p>
+        <div class="mt-3 pt-3 border-t border-stone-50 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage-400 inline-block"></span>
+          <span class="text-xs text-stone-400">Active</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal d3">
+        <div class="cert-badge">
+          <svg class="w-5 h-5 text-sage-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <p class="text-xs tracking-[.1em] uppercase text-sage-500 font-medium mb-1">ACLS</p>
+        <p class="text-sm text-stone-700 font-normal leading-snug mb-1">Advanced Cardiovascular Life Support</p>
+        <p class="text-xs text-stone-400 font-light">American Heart Association</p>
+        <div class="mt-3 pt-3 border-t border-stone-50 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage-400 inline-block"></span>
+          <span class="text-xs text-stone-400">Current</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal d4">
+        <div class="cert-badge">
+          <svg class="w-5 h-5 text-sage-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4.5 12.5l5 5 10-10"/><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <p class="text-xs tracking-[.1em] uppercase text-sage-500 font-medium mb-1">BLS</p>
+        <p class="text-sm text-stone-700 font-normal leading-snug mb-1">Basic Life Support</p>
+        <p class="text-xs text-stone-400 font-light">American Heart Association</p>
+        <div class="mt-3 pt-3 border-t border-stone-50 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage-400 inline-block"></span>
+          <span class="text-xs text-stone-400">Current</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Separator -->
+<div class="max-w-6xl mx-auto px-8 md:px-12"><div class="h-px bg-stone-100"></div></div>
+
+<!-- ════ CONTACT ════ -->
+<section id="contact" class="max-w-6xl mx-auto px-8 md:px-12 py-24 md:py-32">
+  <div class="grid md:grid-cols-[200px_1fr] gap-12 md:gap-20">
+
+    <div class="reveal-left">
+      <span class="accent-rule"></span>
+      <p class="text-xs tracking-[.14em] uppercase text-stone-400 font-medium mb-4">Contact</p>
+      <h2 class="font-serif font-light text-2xl text-stone-800 leading-snug" style="text-wrap:balance">
+        Open to<br>new<br><em class="italic text-sage-500">opportunities</em>
+      </h2>
+    </div>
+
+    <div class="reveal d2 max-w-lg">
+      <p class="text-sm text-stone-500 font-light leading-relaxed mb-10" style="max-width:44ch">
+        Available for clinical roles, public health opportunities, and community health partnerships across New York.
+      </p>
+
+      <div class="divide-y divide-stone-100">
+        <a href="mailto:bigottmariaprimera@gmail.com" class="contact-link">
+          <span class="text-xs tracking-[.1em] uppercase text-stone-400 font-medium w-16">Email</span>
+          bigottmariaprimera@gmail.com
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="tel:3038749766" class="contact-link">
+          <span class="text-xs tracking-[.1em] uppercase text-stone-400 font-medium w-16">Phone</span>
+          (303) 874-9766
+          <span class="contact-arrow">↗</span>
+        </a>
+        <div class="contact-link" style="cursor:default">
+          <span class="text-xs tracking-[.1em] uppercase text-stone-400 font-medium w-16">Location</span>
+          East Elmhurst, New York
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer class="border-t border-stone-100 bg-stone-50">
+  <div class="max-w-6xl mx-auto px-8 md:px-12 py-6 flex flex-wrap justify-between items-center gap-4">
+    <span class="font-serif text-sm font-light text-stone-400">Primera Bigott, RN · CPH</span>
+    <span class="text-xs text-stone-300 tracking-wide">© 2026 - Available for New Opportunities</span>
+  </div>
+</footer>
+
+<!-- ════ SCRIPTS ════ -->
+<script>
+// ── Nav scroll class
+const nav = document.getElementById('site-nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+},{passive:true});
+
+// ── Hero word reveals (immediate on load)
+document.querySelectorAll('.hero-word').forEach((el,i)=>{
+  setTimeout(()=>el.classList.add('in'), 80 + i*120);
+});
+
+// ── Hero line
+setTimeout(()=>{
+  const hl = document.getElementById('hero-line');
+  if(hl) hl.classList.add('in');
+}, 700);
+
+// ── Counter animation
+function animateCounter(el){
+  const target = parseInt(el.dataset.target,10);
+  const dur = 1200;
+  const start = performance.now();
+  function step(now){
+    const t = Math.min((now-start)/dur,1);
+    const eased = 1-Math.pow(1-t,4);
+    el.textContent = Math.round(eased*target) + (el.dataset.plus?'+':'');
+    if(t<1) requestAnimationFrame(step);
+    else el.textContent = target + (el.dataset.plus?'+':'');
+  }
+  requestAnimationFrame(step);
+}
+
+// ── Arc animation: staggered on entry
+function animateArcs(container){
+  container.querySelectorAll('.arc-path').forEach((path, i)=>{
+    setTimeout(()=>path.classList.add('in'), i * 120);
+  });
+}
+
+// ── Bar animation
+function animateBars(container){
+  container.querySelectorAll('.qual-bar-fill').forEach((bar, i)=>{
+    setTimeout(()=>bar.classList.add('in'), i * 80);
+  });
+}
+
+// ── Main IntersectionObserver
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el = e.target;
+
+    if(el.classList.contains('reveal')||el.classList.contains('reveal-left')||el.classList.contains('reveal-right')){
+      el.classList.add('in');
+    }
+    if(el.classList.contains('skill-tag')) el.classList.add('in');
+    if(el.classList.contains('qual-group')){
+      el.classList.add('in');
+      // animate any bars inside
+      el.querySelectorAll('.qual-bar-fill').forEach(b=>setTimeout(()=>b.classList.add('in'),200));
+    }
+    if(el.dataset.target) animateCounter(el);
+
+    // Arc stats row
+    if(el.classList.contains('arc-stats-row')) animateArcs(el);
+
+    // Edu progress bar
+    if(el.id==='edu-bar-trigger'){
+      document.getElementById('edu-bar').classList.add('in');
+    }
+
+    // Arc paths directly observed
+    if(el.classList.contains('arc-path')) el.classList.add('in');
+    // Edu bar directly observed
+    if(el.classList.contains('edu-year-fill')) el.classList.add('in');
+
+    io.unobserve(el);
+  });
+},{threshold:0.15, rootMargin:'0px 0px -32px 0px'});
+
+document.querySelectorAll(
+  '.reveal,.reveal-left,.reveal-right,.skill-tag,[data-target],.qual-group,.arc-path,.edu-year-fill'
+).forEach(el=>io.observe(el));
+
+// ── Immediate reveal for elements in viewport on load
+setTimeout(()=>{
+  document.querySelectorAll('.reveal:not(.in),.reveal-left:not(.in),.reveal-right:not(.in)')
+    .forEach(el=>{
+      const r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight) el.classList.add('in');
+    });
+},100);
+</script>
+</body>
+</html>
